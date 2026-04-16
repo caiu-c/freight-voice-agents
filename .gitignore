@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Virtual envs
+.venv/
+venv/
+env/
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# uv
+.uv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Fine-tuning artifacts (large)
+finetuning/checkpoints/
+finetuning/adapters/
+finetuning/wandb/
+*.safetensors
+*.bin
+*.ckpt
+
+# Data outputs (preservar seed/, ignorar gerados)
+data/processed/
+data/interim/
+data/external/
+rag/evals/results/*.html
+rag/evals/results/raw/
+
+# Docker / volumes
+postgres-data/
+qdrant-data/
+redis-data/
+langfuse-data/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!example.tfvars
+
+# Logs
+*.log
+logs/
+
+# OS
+*.lock.d/
