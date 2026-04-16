@@ -1,0 +1,12 @@
+freight-voice-agents is installed.
+
+1. Wait for pods:
+   kubectl get pods -l app.kubernetes.io/instance={{ .Release.Name }} -w
+
+2. Point OpenCall webhook to:
+{{- range .Values.ingress.hosts }}
+   https://{{ .host }}/webhook/opencall
+{{- end }}
+
+3. Tail logs:
+   kubectl logs -l app.kubernetes.io/instance={{ .Release.Name }} --tail=100 -f

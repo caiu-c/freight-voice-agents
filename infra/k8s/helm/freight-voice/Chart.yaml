@@ -1,0 +1,13 @@
+apiVersion: v2
+name: freight-voice-agents
+description: Helm chart for freight-voice-agents (AI contact center for logistics)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - ai
+  - agents
+  - langgraph
+  - crewai
+  - rag
+  - opencall

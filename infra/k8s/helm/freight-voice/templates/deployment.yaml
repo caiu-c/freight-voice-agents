@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "freight-voice-agents.fullname" . }}
+  labels: {{- include "freight-voice-agents.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels: {{- include "freight-voice-agents.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "freight-voice-agents.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: APP_ENV
+              value: {{ .Values.env.APP_ENV | quote }}
+            - name: LOG_LEVEL
+              value: {{ .Values.env.LOG_LEVEL | quote }}
+            - name: ANTHROPIC_API_KEY
+              valueFrom: { secretKeyRef: { name: {{ .Values.secretsRef.anthropicApiKey }}, key: value } }
+            - name: OPENCALL_API_KEY
+              valueFrom: { secretKeyRef: { name: {{ .Values.secretsRef.opencallApiKey }}, key: value } }
+            - name: OPENCALL_WEBHOOK_SECRET
+              valueFrom: { secretKeyRef: { name: {{ .Values.secretsRef.opencallWebhookSecret }}, key: value } }
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          readinessProbe:
+            httpGet: { path: /ready, port: 8000 }
+            periodSeconds: 10
+          resources: {{- toYaml .Values.resources | nindent 12 }}

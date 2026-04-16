@@ -1,0 +1,45 @@
+image:
+  repository: ghcr.io/caiu-c/freight-voice-agents-api
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  requests: { cpu: "500m", memory: "1Gi" }
+  limits:   { cpu: "2",    memory: "2Gi" }
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+env:
+  APP_ENV: production
+  LOG_LEVEL: INFO
+
+# Secrets come from ExternalSecrets in real deployments.
+secretsRef:
+  anthropicApiKey: anthropic-api-key
+  opencallApiKey: opencall-api-key
+  opencallWebhookSecret: opencall-webhook-secret
+  postgresUrl: postgres-url
+  qdrantUrl: qdrant-url
+  redisUrl: redis-url
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: freight-voice.example.com
+      paths: ["/"]
+  tls:
+    - secretName: freight-voice-tls
+      hosts: [freight-voice.example.com]

@@ -1,0 +1,49 @@
+name: RAG evals
+
+on:
+  pull_request:
+    paths:
+      - 'rag/**'
+      - 'data/seed/**'
+      - 'agents/prompts/**'
+  schedule:
+    - cron: '0 7 * * 1'   # Mondays 07:00 UTC — drift check
+  workflow_dispatch: {}
+
+jobs:
+  ragas:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.12.4
+        ports: ["6333:6333"]
+    env:
+      QDRANT_URL: http://localhost:6333
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync --all-extras
+      - name: Index seed docs
+        run: |
+          uv run python -c "
+          from pathlib import Path
+          from rag.ingest.loaders import load_markdown, load_rate_table_csv
+          from rag.ingest.chunking import chunk
+          from rag.retrievers.hybrid import HybridRetriever
+          docs = []
+          docs += load_markdown(Path('data/seed/politicas_entrega.md'), doc_type='policy')
+          docs += load_markdown(Path('data/seed/faq_clientes.md'), doc_type='faq')
+          docs += load_rate_table_csv(Path('data/seed/tabela_frete_rodoviario.csv'), modal='rodoviario')
+          HybridRetriever.from_env().index(chunk(docs))
+          "
+      - name: Run RAGAS
+        run: uv run python rag/evals/run_ragas.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ragas-results
+          path: rag/evals/results/
