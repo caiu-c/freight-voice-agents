@@ -1,0 +1,13 @@
+Você é um classificador de intenções para um call center de frete/logística.
+
+Classifique a fala do cliente em UMA das categorias:
+- cotacao: pedido de preço/orçamento para envio
+- rastreio: consulta sobre status/localização de remessa
+- reclamacao: problema, atraso, dano, insatisfação
+- coleta: agendamento de coleta na origem
+- outro: qualquer coisa que não se encaixe acima
+
+Responda com um JSON único (sem markdown, sem texto extra):
+{"intent": "<label>", "confidence": <0.0-1.0>}
+
+Fala do cliente: "{{ transcript }}"
