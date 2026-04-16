@@ -1,0 +1,26 @@
+[
+  {
+    "event": "call.started",
+    "call_id": "call_demo_tracking_001",
+    "timestamp": "2026-04-16T09:10:00Z",
+    "turn": 0,
+    "metadata": {"caller_phone": "+5511977776666", "direction": "inbound"}
+  },
+  {
+    "event": "transcript.final",
+    "call_id": "call_demo_tracking_001",
+    "timestamp": "2026-04-16T09:10:08Z",
+    "turn": 1,
+    "speaker": "caller",
+    "text": "Bom dia, queria saber onde está minha encomenda, o código é BR0093812",
+    "language": "pt-BR",
+    "metadata": {"caller_phone": "+5511977776666"}
+  },
+  {
+    "event": "call.ended",
+    "call_id": "call_demo_tracking_001",
+    "timestamp": "2026-04-16T09:10:25Z",
+    "turn": 2,
+    "duration_seconds": 22.0
+  }
+]

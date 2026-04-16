@@ -1,0 +1,18 @@
+[
+  {
+    "event": "call.started",
+    "call_id": "call_demo_complaint_001",
+    "timestamp": "2026-04-16T14:00:00Z",
+    "turn": 0,
+    "metadata": {"caller_phone": "+5521966665555", "direction": "inbound"}
+  },
+  {
+    "event": "transcript.final",
+    "call_id": "call_demo_complaint_001",
+    "timestamp": "2026-04-16T14:00:11Z",
+    "turn": 1,
+    "speaker": "caller",
+    "text": "Minha mercadoria chegou toda amassada! Tá atrasada há cinco dias e o produto chegou quebrado, isso é um absurdo!",
+    "language": "pt-BR"
+  }
+]

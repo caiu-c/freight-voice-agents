@@ -1,0 +1,11 @@
+origem_uf,destino_uf,faixa_peso_kg,modal,prazo_dias,preco_base_brl,per_kg_extra_brl,observacao
+SP,RJ,0-10,aereo,1,245.00,12.00,entrega D+1
+SP,RJ,11-50,aereo,1,385.00,10.50,
+SP,RJ,51-150,aereo,1,895.00,8.20,peso maximo por volume 150kg
+SP,BA,0-10,aereo,1,295.00,14.50,SP-Salvador
+SP,PE,0-10,aereo,1,325.00,15.50,SP-Recife
+SP,CE,0-10,aereo,1,335.00,16.00,SP-Fortaleza
+SP,DF,0-10,aereo,1,265.00,13.00,SP-Brasilia
+SP,RS,0-10,aereo,1,285.00,13.80,SP-Porto Alegre
+SP,AM,0-10,aereo,2,420.00,22.00,SP-Manaus
+RJ,DF,0-10,aereo,1,255.00,12.80,

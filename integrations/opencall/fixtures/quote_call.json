@@ -1,0 +1,31 @@
+[
+  {
+    "event": "call.started",
+    "call_id": "call_demo_quote_001",
+    "timestamp": "2026-04-16T18:42:05Z",
+    "turn": 0,
+    "metadata": {
+      "caller_phone": "+5511988887777",
+      "caller_name": "Cliente Demo",
+      "direction": "inbound"
+    }
+  },
+  {
+    "event": "transcript.final",
+    "call_id": "call_demo_quote_001",
+    "timestamp": "2026-04-16T18:42:14Z",
+    "turn": 1,
+    "speaker": "caller",
+    "text": "Oi, queria saber quanto fica pra mandar 200 kg de São Paulo pra Curitiba, no rodoviário",
+    "language": "pt-BR",
+    "metadata": {"caller_phone": "+5511988887777"}
+  },
+  {
+    "event": "call.ended",
+    "call_id": "call_demo_quote_001",
+    "timestamp": "2026-04-16T18:42:40Z",
+    "turn": 2,
+    "duration_seconds": 35.2,
+    "summary": "Cliente pediu cotação SP→Curitiba, 200kg. Recebeu estimativa."
+  }
+]

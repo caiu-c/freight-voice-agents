@@ -1,0 +1,23 @@
+origem_uf,destino_uf,faixa_peso_kg,modal,prazo_dias,preco_base_brl,per_kg_extra_brl,observacao
+SP,RJ,0-50,rodoviario,1,85.00,0.85,capital a capital
+SP,RJ,51-200,rodoviario,1,140.00,0.72,
+SP,RJ,201-500,rodoviario,2,255.00,0.58,
+SP,RJ,501-1000,rodoviario,2,485.00,0.45,acima 500kg acrescimo por kg
+SP,MG,0-50,rodoviario,2,95.00,0.90,
+SP,MG,51-200,rodoviario,2,165.00,0.78,
+SP,MG,201-500,rodoviario,2,295.00,0.64,
+SP,PR,0-50,rodoviario,2,105.00,0.95,SP-Curitiba
+SP,PR,51-200,rodoviario,2,185.00,0.82,
+SP,PR,201-500,rodoviario,3,325.00,0.68,
+SP,PR,501-1000,rodoviario,3,615.00,0.52,
+SP,SC,51-200,rodoviario,3,210.00,0.88,
+SP,RS,51-200,rodoviario,3,255.00,0.95,SP-Porto Alegre distancia ~1100km
+SP,RS,201-500,rodoviario,3,445.00,0.80,
+SP,GO,51-200,rodoviario,2,195.00,0.85,SP-Goiania/Brasilia
+SP,DF,51-200,rodoviario,3,220.00,0.90,SP-Brasilia
+SP,MS,51-200,rodoviario,3,225.00,0.92,
+SP,MT,51-200,rodoviario,4,275.00,1.05,interior CO
+RJ,MG,51-200,rodoviario,1,135.00,0.75,RJ-BH
+RJ,PR,51-200,rodoviario,3,255.00,0.95,
+MG,GO,51-200,rodoviario,2,195.00,0.85,
+PR,RS,51-200,rodoviario,2,185.00,0.82,PR-RS

@@ -1,0 +1,7 @@
+{
+  "faithfulness": 0.75,
+  "context_precision": 0.70,
+  "context_recall": 0.70,
+  "answer_relevancy": 0.75,
+  "_notes": "Update these when a deliberate quality change lands and the new run_ragas.py run confirms the new floor."
+}
